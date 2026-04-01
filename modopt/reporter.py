@@ -47,7 +47,8 @@ def generate_report(results: list[dict],
                     base_compound: dict,
                     config: dict,
                     output_dir: str,
-                    top_n: int = 50) -> str:
+                    top_n: int = 50,
+                    parent_scores: dict | None = None) -> str:
     """
     Generate HTML report + CSV.  Returns path to HTML file.
     """
@@ -81,6 +82,7 @@ def generate_report(results: list[dict],
         timestamp=timestamp,
         passing_count=len(passing),
         csv_path=csv_path,
+        parent_scores=parent_scores or {},
     )
     html_path.write_text(html, encoding="utf-8")
 
@@ -91,7 +93,7 @@ def generate_report(results: list[dict],
 # ── HTML builder ──────────────────────────────────────────────────────────────
 
 def _build_html(top_results, all_results, base_compound, config,
-                timestamp, passing_count, csv_path) -> str:
+                timestamp, passing_count, csv_path, parent_scores=None) -> str:
 
     compound_id = base_compound.get("compound_id", "Unknown")
     base_smiles = base_compound.get("smiles", "")
@@ -248,6 +250,8 @@ def _build_html(top_results, all_results, base_compound, config,
             <th>Staining</th>
             <th>Solubility</th>
             <th>Activity Ret.</th>
+            <th>Δ λmax</th>
+            <th>Δ logS</th>
             <th>IP</th>
             <th>ADMET</th>
             <th>λmax</th>
@@ -321,6 +325,8 @@ def _build_table_rows(results: list[dict]) -> str:
           <td>{sc.get('s_solub', '—'):.3f}</td>
           <td>{sc.get('s_activity', '—'):.3f}</td>
           <td>{sc.get('s_ip', '—'):.3f}</td>
+          <td style="color:{'#3fb950' if sc.get('d_lambda',0)>0 else '#f85149' if sc.get('d_lambda',0)<0 else '#8b949e'}">{sc.get('d_lambda', 0):+.1f} nm</td>
+          <td style="color:{'#3fb950' if sc.get('d_logS',0)>0 else '#f85149' if sc.get('d_logS',0)<0 else '#8b949e'}">{sc.get('d_logS', 0):+.2f}</td>
           <td>{sc.get('s_admet', '—'):.3f}</td>
           <td class="{risk_class}">{lam} nm</td>
           <td>{logS}</td>

@@ -78,6 +78,18 @@ REACTIONS: dict[str, tuple[str, str, str]] = {
         "chromophore",
     ),
 
+    # ── 1b. Phenazine / imine-specific chromophore disruption ────────────────
+    "imine_to_amine": (
+        "[c:1][N:2]=[C:3]>>[c:1][NH:2][C:3]",
+        "Reduce exocyclic imine N=C → N–C (breaks extended phenazine conjugation)",
+        "chromophore",
+    ),
+    "ArCl_to_F": (
+        "[c:1][Cl:2]>>[c:1]F",
+        "Ar-Cl → Ar-F (bioisostere; slight logP reduction, blocks metabolic site)",
+        "chromophore",
+    ),
+
     # ── 2. Solubility enhancement ─────────────────────────────────────────────
     "add_oh_aromatic": (
         "[cH:1]>>[c:1]O",
@@ -137,6 +149,26 @@ REACTIONS: dict[str, tuple[str, str, str]] = {
     "add_sulfonamide": (
         "[cH:1]>>[c:1]S(=O)(=O)N",
         "Add sulfonamide (ionizable, TPSA +68)",
+        "solubility",
+    ),
+    "ArCl_to_morpholine": (
+        "[c:1][Cl:2]>>[c:1]N1CCOCC1",
+        "Ar-Cl → morpholine (replace halogen with ionizable polar group)",
+        "solubility",
+    ),
+    "ArCl_to_piperazine": (
+        "[c:1][Cl:2]>>[c:1]N1CCNCC1",
+        "Ar-Cl → piperazine (ionizable, pKa ~9, excellent solubility)",
+        "solubility",
+    ),
+    "ArCl_to_NMePiperazine": (
+        "[c:1][Cl:2]>>[c:1]N1CCN(C)CC1",
+        "Ar-Cl → N-methylpiperazine (ionizable, pKa ~8.5)",
+        "solubility",
+    ),
+    "ArNH_glycolamide": (
+        "[c:1][NH:2][c:3]>>[c:1][N:2](C(=O)CO)[c:3]",
+        "Ar-NH-Ar → N-glycolamide (adds polar HBD/HBA to secondary amine)",
         "solubility",
     ),
     "add_glucuronide_mimic": (

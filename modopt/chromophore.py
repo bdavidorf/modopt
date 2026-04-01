@@ -36,6 +36,12 @@ CHROMOPHORE_TABLE = [
     ("[c]1[c][c][o]1",             200, 0,  "furan"),
     ("[c]1[c][c][nH]1",            260, 0,  "pyrrole"),
     ("c1ccc2[nH]ccc2c1",           280, 0,  "indole"),
+    # N-heterocyclic fused ring chromophores
+    ("c1ccc2nc3ccccc3nc2c1",        362,  0,  "phenazine"),
+    ("c1cnc2ccccc2n1",              316,  0,  "quinoxaline"),
+    ("c1ccc2nccnc2c1",              316,  0,  "quinoxaline (alt)"),
+    ("c1ccc2[nH]cnc2c1",           280,  0,  "benzimidazole"),
+    ("[c]1[c][n][c][n]1",          225,  0,  "imidazole"),
     # Carbonyl chromophores
     ("O=[#6]1[#6]=[#6][#6](=O)[#6]=[#6]1",   388, 0, "quinone"),
     ("c1ccc2c(c1)C(=O)c1ccccc1C2=O",         325, 0, "anthraquinone"),

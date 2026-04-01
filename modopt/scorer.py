@@ -79,13 +79,34 @@ def score_candidate(props: dict,
     }
 
 
-def passes_filter(scores: dict, config: dict) -> bool:
-    """Return True if the compound should appear in the main report."""
+def passes_filter(scores: dict, config: dict,
+                  parent_scores: dict | None = None,
+                  d_logS: float = 0.0,
+                  d_lambda: float = 0.0) -> bool:
+    """
+    Return True if the compound should appear in the main report.
+
+    Two pathways:
+    1. Absolute: composite >= threshold AND ip >= threshold
+    2. Relative: meaningful raw improvement in logS OR λmax over parent,
+       not worse overall, AND minimum IP novelty met.
+       (Enables useful output for severely problematic parents like clofazimine
+       where absolute thresholds are unreachable in a single modification step.)
+    """
     sc_cfg = config.get("scoring", {})
     min_composite = sc_cfg.get("min_composite_score", 0.50)
     min_ip = sc_cfg.get("min_ip_score", 0.20)
-    return (scores["composite"] >= min_composite
-            and scores["s_ip"] >= min_ip)
+
+    if scores["composite"] >= min_composite and scores["s_ip"] >= min_ip:
+        return True
+
+    if parent_scores and scores["s_ip"] >= min_ip:
+        composite_gain = scores["composite"] - parent_scores.get("composite", 0)
+        # d_logS > 0 means solubility improved; d_lambda > 0 means λmax decreased
+        if composite_gain >= 0 and (d_logS >= 0.3 or d_lambda >= 15):
+            return True
+
+    return False
 
 
 def rank_candidates(candidates: list[dict]) -> list[dict]:

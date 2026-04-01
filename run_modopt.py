@@ -120,14 +120,19 @@ def main():
         if m is None:
             continue
 
-        # ADMET filter (quick pre-screen before expensive IP call)
+        # ADMET filter — adaptive: allow up to parent's value + small buffer
+        # so compounds like clofazimine (logP 7.49) aren't blanket-excluded
         props = predict_properties(m, apply_pains=apply_pains)
         if props:
-            mw = props.get("mw", 0)
+            mw   = props.get("mw", 0)
             logP = props.get("logP", 99)
-            if mw > admet_cfg.get("max_mw", 800) or mw < admet_cfg.get("min_mw", 100):
+            max_mw   = max(admet_cfg.get("max_mw", 800),
+                           base_props.get("mw", 0) + 100)
+            max_logP = max(admet_cfg.get("max_logP", 6.0),
+                           base_props.get("logP", 6.0) + 0.5)
+            if mw > max_mw or mw < admet_cfg.get("min_mw", 100):
                 continue
-            if logP > admet_cfg.get("max_logP", 6.0):
+            if logP > max_logP:
                 continue
 
         chrom    = analyze_chromophore(m)
@@ -173,6 +178,18 @@ def main():
 
     # ── Step 6: Score and rank ────────────────────────────────────────────────
     print_banner("STEP 6: Scoring & Ranking")
+
+    # Score the parent compound as baseline
+    parent_activity = {"activity_score": 1.0}   # parent perfectly retains itself
+    parent_ip       = {"novelty_score": 0.0}    # parent is not novel
+    parent_scores   = score_candidate(
+        props=base_props, chrom=base_chrom,
+        activity=parent_activity, ip=parent_ip,
+        base_props=base_props, weights=scoring_weights,
+    )
+    logger.info("Parent baseline composite: %.4f  (stain=%.3f  solub=%.3f)",
+                parent_scores["composite"], parent_scores["s_stain"], parent_scores["s_solub"])
+
     for cand in candidates:
         scores = score_candidate(
             props=cand.get("properties", {}),
@@ -182,8 +199,19 @@ def main():
             base_props=base_props,
             weights=scoring_weights,
         )
+        # Raw deltas on physical values (not clamped scores) for filter logic
+        d_logS   = (cand.get("properties", {}).get("esol_logS", -10)
+                    - base_props.get("esol_logS", -10))
+        d_lambda = (base_chrom.get("lambda_max", 500)
+                    - cand.get("chromophore", {}).get("lambda_max", 500))
+        scores["d_stain"]     = round(scores["s_stain"]  - parent_scores["s_stain"],  4)
+        scores["d_solub"]     = round(scores["s_solub"]  - parent_scores["s_solub"],  4)
+        scores["d_composite"] = round(scores["composite"] - parent_scores["composite"], 4)
+        scores["d_logS"]      = round(d_logS, 3)
+        scores["d_lambda"]    = round(d_lambda, 1)
         cand["scores"] = scores
-        cand["passes_filter"] = passes_filter(scores, config)
+        cand["passes_filter"] = passes_filter(scores, config, parent_scores,
+                                              d_logS=d_logS, d_lambda=d_lambda)
 
     ranked = rank_candidates(candidates)
     passing = [r for r in ranked if r.get("passes_filter")]
@@ -210,6 +238,7 @@ def main():
         config=config,
         output_dir=out_dir,
         top_n=top_n,
+        parent_scores=parent_scores,
     )
 
     print(f"\n{'='*60}")

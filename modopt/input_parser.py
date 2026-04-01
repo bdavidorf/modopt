@@ -50,12 +50,18 @@ def _from_smiles(smiles: str) -> tuple[Chem.Mol, str, str]:
 
 def _from_pubchem_name(name: str) -> tuple[Chem.Mol, str, str]:
     encoded = urllib.parse.quote(name)
-    url = f"{PUBCHEM_BASE}/compound/name/{encoded}/property/IsomericSMILES/JSON"
+    url = f"{PUBCHEM_BASE}/compound/name/{encoded}/property/IsomericSMILES,CanonicalSMILES/JSON"
     try:
         resp = requests.get(url, timeout=15)
         resp.raise_for_status()
         data = resp.json()
-        smiles = data["PropertyTable"]["Properties"][0]["IsomericSMILES"]
+        props = data["PropertyTable"]["Properties"][0]
+        # PubChem may return IsomericSMILES, CanonicalSMILES, or just SMILES
+        smiles = (props.get("IsomericSMILES")
+                  or props.get("CanonicalSMILES")
+                  or props.get("SMILES"))
+        if not smiles:
+            raise KeyError("No SMILES key found in PubChem response")
     except (requests.RequestException, KeyError, IndexError) as exc:
         raise ValueError(f"PubChem lookup failed for '{name}': {exc}") from exc
 
