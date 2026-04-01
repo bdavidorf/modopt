@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Conda / venv
+env/
+venv/
+.env
+
+# Pipeline outputs
+output/
+results/
+
+# Cached model files (auto-generated at runtime)
+data/rorgamma_model.pkl
+data/rorgamma_training_cache.json
+
+# macOS
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/

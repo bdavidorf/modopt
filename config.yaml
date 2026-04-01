@@ -1,0 +1,60 @@
+# ModOpt Pipeline Configuration
+pipeline:
+  name: "ModOpt — In Silico Compound Modification Optimizer"
+  version: "1.0.0"
+
+# ── Scoring weights (must sum to 1.0) ──────────────────────────────────────
+scoring:
+  weights:
+    admet:    0.20   # ADMET rule violations
+    staining: 0.30   # skin staining reduction (primary complaint)
+    solubility: 0.20  # aqueous solubility improvement (secondary complaint)
+    activity: 0.20   # RORγt / Th17 activity retention
+    ip:       0.10   # IP novelty
+  min_composite_score: 0.50     # floor for a candidate to appear in report
+  min_ip_score: 0.20            # candidates must be at least somewhat novel
+
+# ── ADMET thresholds ────────────────────────────────────────────────────────
+admet:
+  max_mw: 800
+  min_mw: 100
+  max_logP: 6.0
+  max_tpsa: 180
+  apply_pains_filter: true
+
+# ── Chromophore / skin staining ─────────────────────────────────────────────
+chromophore:
+  safe_lambda_max: 380      # nm — below this, staining risk is low
+  visible_range: [400, 700] # nm — visible range driving skin color
+
+# ── Solubility ───────────────────────────────────────────────────────────────
+solubility:
+  target_logS: -3.0   # minimum acceptable logS (log mol/L)
+
+# ── Activity model ───────────────────────────────────────────────────────────
+activity:
+  chembl_target_id: "CHEMBL2093872"   # human RORγt (RORC)
+  activity_threshold_nM: 1000          # IC50 < 1000 nM = active
+  min_training_actives: 20             # fall back to Tanimoto if fewer actives
+  model_cache_days: 14                 # retrain after N days
+
+# ── IP novelty ───────────────────────────────────────────────────────────────
+ip:
+  pubchem_tanimoto_threshold: 80   # PubChem fastsimilarity_2d threshold (%)
+  novelty_cutoff: 0.80             # max Tanimoto to known compounds to be "novel"
+  pubchem_max_records: 50
+
+# ── Modification engine ───────────────────────────────────────────────────────
+modifications:
+  max_products_per_reaction: 50  # cap RunReactants product tuples
+  max_total: 800                  # maximum modifications to score
+  generate_combos: true           # also apply 2-reaction sequences
+  max_combo_depth: 2
+
+# ── Output ────────────────────────────────────────────────────────────────────
+output:
+  results_dir: "output"
+  top_n: 50
+  generate_html: true
+  generate_csv: true
+  generate_sdf: true

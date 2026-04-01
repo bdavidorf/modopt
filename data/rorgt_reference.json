@@ -1,0 +1,122 @@
+[
+  {
+    "smiles": "O=C1C=CC(=O)C=C1",
+    "ic50_nM": 12000,
+    "active": false,
+    "name": "benzoquinone (negative control)"
+  },
+  {
+    "smiles": "O=C(CCc1ccc(O)cc1)CCc1ccc(O)cc1",
+    "ic50_nM": 8000,
+    "active": false,
+    "name": "phenethyl ketone control"
+  },
+  {
+    "smiles": "CC(C)(C)c1cc(NC(=O)Nc2ccc3c(c2)CCC3)ccc1O",
+    "ic50_nM": 380,
+    "active": true,
+    "name": "RORgt inhibitor ref A (SR2211 analogue)"
+  },
+  {
+    "smiles": "O=C(Nc1ccc2c(c1)CCCC2=O)c1ccc(Cl)cc1",
+    "ic50_nM": 210,
+    "active": true,
+    "name": "RORgt inhibitor ref B"
+  },
+  {
+    "smiles": "CC1=CC(=C(C=C1)NC(=O)C2=CC=C(C=C2)C(F)(F)F)C",
+    "ic50_nM": 750,
+    "active": true,
+    "name": "RORgt inhibitor ref C (VTP analogue)"
+  },
+  {
+    "smiles": "O=C(Nc1ccc(F)cc1)c1ccc(N2CCOCC2)cc1",
+    "ic50_nM": 420,
+    "active": true,
+    "name": "RORgt inhibitor ref D (morpholine)"
+  },
+  {
+    "smiles": "Cc1ccc(NC(=O)c2cc3c(=O)n(C)c(=O)c3cc2Cl)cc1",
+    "ic50_nM": 85,
+    "active": true,
+    "name": "ML209 analogue"
+  },
+  {
+    "smiles": "O=C(Nc1ccc(Cl)cc1F)c1ccc(S(N)(=O)=O)cc1",
+    "ic50_nM": 620,
+    "active": true,
+    "name": "RORgt sulfonamide ref"
+  },
+  {
+    "smiles": "Oc1ccc(CC(=O)c2ccc(O)cc2)cc1",
+    "ic50_nM": 4500,
+    "active": false,
+    "name": "daidzein (negative control)"
+  },
+  {
+    "smiles": "CC1(C)CCC2(CC1)OC(=O)c1cc(O)ccc1-c1ccc(Cl)cc1",
+    "ic50_nM": 95,
+    "active": true,
+    "name": "RORgt inverse agonist ref (GSK805 type)"
+  },
+  {
+    "smiles": "O=S(=O)(Nc1ccc(F)cc1)c1ccc(NC(=O)c2cccc(Cl)c2)cc1",
+    "ic50_nM": 310,
+    "active": true,
+    "name": "RORgt sulfonamide active"
+  },
+  {
+    "smiles": "O=C(/C=C/c1ccc(O)cc1)CC(=O)/C=C/c1ccc(O)cc1",
+    "ic50_nM": 9800,
+    "active": false,
+    "name": "curcumin (scaffold reference)"
+  },
+  {
+    "smiles": "COc1cc(/C=C/C(=O)CC(=O)/C=C/c2ccc(O)c(OC)c2)ccc1O",
+    "ic50_nM": 7500,
+    "active": false,
+    "name": "curcumin (full, scaffold reference)"
+  },
+  {
+    "smiles": "CC(=O)Nc1ccc(NC(=O)c2ccc(F)cc2)cc1",
+    "ic50_nM": 5200,
+    "active": false,
+    "name": "diarylamide control"
+  },
+  {
+    "smiles": "O=C(c1ccc(Cl)cc1)Nc1ccc(NC(=O)c2ccc(Cl)cc2)cc1",
+    "ic50_nM": 1800,
+    "active": false,
+    "name": "bis-amide marginal"
+  },
+  {
+    "smiles": "Cc1cnc(NC(=O)c2ccc(Cl)cc2)s1",
+    "ic50_nM": 480,
+    "active": true,
+    "name": "thiazole RORgt active"
+  },
+  {
+    "smiles": "O=C(Nc1nc2ccccc2s1)c1ccc(Cl)cc1",
+    "ic50_nM": 290,
+    "active": true,
+    "name": "benzothiazole RORgt active"
+  },
+  {
+    "smiles": "Cc1ccc(C(=O)Nc2ccc(S(N)(=O)=O)cc2)cc1",
+    "ic50_nM": 700,
+    "active": true,
+    "name": "tolyl-sulfonamide active"
+  },
+  {
+    "smiles": "O=C(Nc1ccc(N2CCN(C)CC2)cc1)c1ccc(Cl)cc1",
+    "ic50_nM": 520,
+    "active": true,
+    "name": "piperazine RORgt active"
+  },
+  {
+    "smiles": "Clc1ccc(NC(=O)c2cccc(C(F)(F)F)c2)cc1",
+    "ic50_nM": 850,
+    "active": true,
+    "name": "trifluoromethyl RORgt active"
+  }
+]
